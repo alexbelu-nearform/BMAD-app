@@ -1,0 +1,16 @@
+sprint:
+  goal: "Deliver a BMAD-driven full-stack Todo app with tests, Docker, and QA evidence."
+  status: "done"
+stories:
+  - id: "1.1"
+    title: "Install BMAD and establish artifacts"
+    status: "done"
+  - id: "2.1"
+    title: "Persist and expose todos"
+    status: "done"
+  - id: "3.1"
+    title: "Manage todos from a responsive UI"
+    status: "done"
+  - id: "4.1"
+    title: "Validate and ship the app"
+    status: "done"

@@ -1,0 +1,30 @@
+{
+  "name": "bmad-todo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BMAD-driven full-stack Todo application",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web \"npm run dev -w @bmad-todo/api\" \"npm run dev -w @bmad-todo/web\"",
+    "build": "npm run build -w @bmad-todo/api && npm run build -w @bmad-todo/web",
+    "test": "npm run test -w @bmad-todo/api && npm run test -w @bmad-todo/web",
+    "coverage": "npm run coverage -w @bmad-todo/api && npm run coverage -w @bmad-todo/web",
+    "e2e": "playwright test",
+    "test:all": "npm run test && npm run e2e",
+    "lint": "npm run typecheck -w @bmad-todo/api && npm run typecheck -w @bmad-todo/web",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.2",
+    "@playwright/test": "^1.57.0",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
